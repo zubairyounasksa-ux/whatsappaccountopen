@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youngs Capital | Account Opening WhatsApp</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --gold: #F5A623;
+  --dark-green: #2E7D32;
+  --navy: #1A237E;
+  --wa-green: #25D366;
+  --bg: #0d0d0d;
+  --border: #2a2a2a;
+  --text: #f0f0f0;
+  --muted: #888;
+  --req: #FF4444;
+  --opt: #4FC3F7;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); font-family: 'DM Sans', sans-serif; color: var(--text); min-height: 100vh; padding: 20px 14px 40px; }
+.wrap { max-width: 740px; margin: 0 auto; }
+
+/* ── Brand header ── */
+.top-brand {
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; padding: 0 4px 20px;
+}
+.logo-row { display: flex; align-items: center; gap: 12px; }
+.logo-arrows { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.arr-g { width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:15px solid var(--dark-green); }
+.arr-b { width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:15px solid var(--navy);margin-top:-5px; }
+.brand-name { font-family:'Playfair Display',serif; font-size:22px; color:var(--gold); line-height:1; }
+.brand-tag  { font-size:11px; color:#bbb; letter-spacing:.8px; margin-top:2px; }
+.wa-pill {
+  background: var(--wa-green); color:#fff; border-radius:50px;
+  padding:6px 14px; display:flex; align-items:center; gap:6px;
+  font-size:13px; font-weight:700;
+}
+.wa-pill svg { width:15px; height:15px; }
+
+/* ── Tabs ── */
+.tabs {
+  display: flex; gap: 4px;
+  background: #111; border-radius: 14px 14px 0 0;
+  padding: 8px 8px 0; border: 1px solid var(--border); border-bottom: none;
+}
+.tab-btn {
+  flex:1; padding:11px 16px; border:none; border-radius:10px 10px 0 0;
+  background:transparent; color:var(--muted); font-family:'DM Sans',sans-serif;
+  font-size:14px; font-weight:600; cursor:pointer; transition:all .2s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.tab-btn.active { background:#0f0f0f; color:var(--gold); }
+.tab-btn:hover:not(.active) { color:#ccc; }
+.tab-btn svg { width:16px; height:16px; }
+
+/* ── Tab panels ── */
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+
+/* ── Editor panel ── */
+.editor {
+  background:#1a1a1a; border:1px solid var(--border);
+  border-radius:0 0 14px 14px; padding:20px;
+  border-top: 1px solid #222; margin-bottom:6px;
+}
+.editor h3 { font-size:11px; font-weight:700; color:var(--gold); letter-spacing:1.5px; text-transform:uppercase; margin-bottom:14px; }
+.add-row { display:flex; gap:8px; flex-wrap:wrap; }
+.add-row input, .add-row select {
+  flex:1; min-width:140px; background:#222; border:1px solid #333;
+  border-radius:9px; padding:9px 12px; color:var(--text);
+  font-family:'DM Sans',sans-serif; font-size:14px; outline:none; transition:border-color .2s;
+}
+.add-row input:focus, .add-row select:focus { border-color:var(--gold); }
+.add-row select option { background:#222; }
+.btn-add {
+  background:var(--gold); color:#0d0d0d; border:none; border-radius:9px;
+  padding:9px 20px; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap;
+  transition:opacity .2s;
+}
+.btn-add:hover { opacity:.85; }
+
+/* Download button */
+.btn-dl {
+  width:100%; margin-top:14px;
+  background:linear-gradient(135deg,var(--wa-green),#1ebe5d);
+  color:#fff; border:none; border-radius:11px; padding:13px;
+  font-size:15px; font-weight:700; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:9px;
+  font-family:'DM Sans',sans-serif; transition:transform .15s, box-shadow .15s;
+}
+.btn-dl:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(37,211,102,.3); }
+.btn-dl svg { width:20px; height:20px; }
+
+/* ── CARD SHARED ── */
+.card {
+  background:#0f0f0f; border-radius:0 0 18px 18px;
+  border:1px solid var(--border); border-top:none; overflow:hidden;
+}
+
+/* Card header */
+.card-hd {
+  background:linear-gradient(135deg,#111,#1a1a1a);
+  border-bottom:2px solid var(--gold); padding:24px 26px 18px; position:relative; overflow:hidden;
+}
+.card-hd::before {
+  content:''; position:absolute; top:-40px; right:-40px;
+  width:170px; height:170px;
+  background:radial-gradient(circle,rgba(245,166,35,.1),transparent 70%);
+  border-radius:50%;
+}
+.hd-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+.hd-logo { display:flex; align-items:center; gap:12px; }
+.hd-arrows { display:flex; flex-direction:column; align-items:center; gap:2px; }
+.hd-arr-g { width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:13px solid var(--dark-green); }
+.hd-arr-b { width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-bottom:13px solid var(--navy);margin-top:-5px; }
+.hd-brand { font-family:'Playfair Display',serif; font-size:19px; color:var(--gold); line-height:1; }
+.hd-tag   { font-size:10px; color:#bbb; letter-spacing:.8px; margin-top:2px; }
+.hd-wa { background:var(--wa-green); border-radius:50px; padding:5px 12px; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:#fff; }
+.hd-wa svg { width:14px; height:14px; }
+.card-title { margin-top:14px; }
+.card-title h1 { font-family:'Playfair Display',serif; font-size:23px; color:#fff; line-height:1.2; }
+.card-title h1 span { color:var(--gold); }
+.card-title p { margin-top:5px; font-size:12px; color:var(--muted); line-height:1.5; }
+
+/* Section label */
+.sec-lbl {
+  padding:10px 24px 7px; font-size:10px; font-weight:700;
+  letter-spacing:2px; text-transform:uppercase; color:var(--gold);
+  background:#111; border-bottom:1px solid #1e1e1e;
+}
+
+/* Checklist items */
+.cl { padding:0 16px; background:#0f0f0f; }
+.item {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:12px 6px; border-bottom:1px solid #1c1c1c; transition:background .2s;
+}
+.item:last-child { border-bottom:none; }
+.item:hover { background:rgba(255,255,255,.02); }
+.inum {
+  width:26px; height:26px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; margin-top:1px;
+}
+.inum.rn { background:rgba(255,68,68,.15); color:var(--req); border:1.5px solid rgba(255,68,68,.3); }
+.inum.on { background:rgba(79,195,247,.12); color:var(--opt); border:1.5px solid rgba(79,195,247,.25); }
+.ibody { flex:1; }
+.iname { font-size:13px; font-weight:600; color:#eee; line-height:1.3; }
+.inote { font-size:11px; color:var(--muted); margin-top:3px; line-height:1.4; }
+.ibadge { font-size:10px; font-weight:700; padding:3px 9px; border-radius:20px; flex-shrink:0; margin-top:3px; letter-spacing:.4px; }
+.br { background:rgba(255,68,68,.15); color:var(--req); border:1px solid rgba(255,68,68,.3); }
+.bo { background:rgba(79,195,247,.12); color:var(--opt); border:1px solid rgba(79,195,247,.25); }
+.del-btn { background:none; border:none; color:#444; cursor:pointer; font-size:15px; padding:2px 5px; border-radius:5px; transition:color .2s,background .2s; flex-shrink:0; display:flex; align-items:center; }
+.del-btn:hover { color:var(--req); background:rgba(255,68,68,.1); }
+
+.sec-div { display:flex; align-items:center; gap:10px; padding:8px 24px; background:#111; }
+.sec-div span { font-size:10px; font-weight:700; color:var(--opt); letter-spacing:1.5px; text-transform:uppercase; white-space:nowrap; }
+.sec-div::before,.sec-div::after { content:''; flex:1; height:1px; background:#222; }
+
+.legend { display:flex; gap:14px; padding:9px 24px; background:#111; border-top:1px solid #1e1e1e; font-size:11px; color:var(--muted); flex-wrap:wrap; }
+.ldot { width:7px; height:7px; border-radius:50%; display:inline-block; margin-right:4px; }
+.ldot.r { background:var(--req); }
+.ldot.o { background:var(--opt); }
+
+/* Card footer */
+.card-ft {
+  background:linear-gradient(135deg,#111,#161616); border-top:1px solid #222;
+  padding:18px 24px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;
+}
+.ft-left { display:flex; align-items:center; gap:10px; }
+.wa-circle { width:40px; height:40px; background:var(--wa-green); border-radius:50%; display:flex; align-items:center; justify-content:center; }
+.wa-circle svg { width:22px; height:22px; }
+.ft-lbl { font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:.8px; }
+.ft-num { font-family:'Playfair Display',serif; font-size:17px; color:var(--wa-green); letter-spacing:.8px; }
+.ft-right { text-align:right; font-size:11px; color:var(--muted); line-height:1.6; }
+.ft-right strong { color:var(--gold); display:block; font-size:12px; margin-bottom:1px; }
+.gold-bar { height:4px; background:linear-gradient(90deg,var(--navy),var(--dark-green),var(--gold)); }
+
+/* ── WORKFLOW CARD ── */
+.wf-card {
+  background:#0f0f0f; border-radius:0 0 18px 18px;
+  border:1px solid var(--border); border-top:none; overflow:hidden;
+}
+.wf-body { padding:28px 24px; }
+
+/* Flow steps */
+.flow { display:flex; flex-direction:column; align-items:center; gap:0; }
+.flow-step {
+  width:100%; max-width:480px; border-radius:12px;
+  padding:14px 20px; position:relative;
+  display:flex; align-items:flex-start; gap:14px;
+}
+.step-teal   { background:rgba(29,158,117,.13); border:1px solid rgba(29,158,117,.35); }
+.step-amber  { background:rgba(186,117,23,.13); border:1px solid rgba(186,117,23,.35); }
+.step-blue   { background:rgba(24,95,165,.13); border:1px solid rgba(24,95,165,.35); }
+.step-purple { background:rgba(83,74,183,.13); border:1px solid rgba(83,74,183,.35); }
+.step-green  { background:rgba(59,109,17,.13); border:1px solid rgba(59,109,17,.35); }
+.step-final  { background:rgba(29,158,117,.18); border:2px solid rgba(29,158,117,.5); }
+
+.step-icon {
+  width:36px; height:36px; border-radius:50%; display:flex;
+  align-items:center; justify-content:center; flex-shrink:0; font-size:17px;
+}
+.ic-teal   { background:rgba(29,158,117,.25); }
+.ic-amber  { background:rgba(186,117,23,.25); }
+.ic-blue   { background:rgba(24,95,165,.25); }
+.ic-purple { background:rgba(83,74,183,.25); }
+.ic-green  { background:rgba(59,109,17,.25); }
+.ic-final  { background:rgba(29,158,117,.3); }
+
+.step-body { flex:1; }
+.step-num  { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:3px; }
+.sn-teal   { color:rgba(93,202,165,.8); }
+.sn-amber  { color:rgba(239,159,39,.8); }
+.sn-blue   { color:rgba(55,138,221,.8); }
+.sn-purple { color:rgba(127,119,221,.8); }
+.sn-green  { color:rgba(99,153,34,.8); }
+.sn-final  { color:rgba(93,202,165,.9); }
+.step-title { font-size:14px; font-weight:700; color:#eee; line-height:1.3; }
+.step-desc  { font-size:12px; color:var(--muted); margin-top:3px; line-height:1.4; }
+
+/* Connector */
+.connector { display:flex; flex-direction:column; align-items:center; gap:0; padding:2px 0; }
+.conn-line { width:2px; height:22px; background:linear-gradient(to bottom,#333,#444); }
+.conn-arrow { width:0; height:0; border-left:6px solid transparent; border-right:6px solid transparent; border-top:8px solid #444; }
+
+/* Rejection loop */
+.rejection-box {
+  margin-top:16px; width:100%; max-width:480px;
+  background:rgba(255,68,68,.07); border:1px dashed rgba(255,68,68,.3);
+  border-radius:10px; padding:12px 18px; display:flex; align-items:flex-start; gap:12px;
+}
+.rej-icon { font-size:18px; flex-shrink:0; margin-top:1px; }
+.rej-title { font-size:12px; font-weight:700; color:var(--req); margin-bottom:3px; }
+.rej-desc  { font-size:11px; color:var(--muted); line-height:1.5; }
+
+/* Role legend */
+.role-legend {
+  display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; width:100%; max-width:480px;
+}
+.role-pill {
+  display:flex; align-items:center; gap:6px; padding:5px 11px;
+  border-radius:20px; font-size:11px; font-weight:600; border:1px solid;
+}
+.rp-teal   { background:rgba(29,158,117,.1); color:#5DCAA5; border-color:rgba(29,158,117,.3); }
+.rp-amber  { background:rgba(186,117,23,.1); color:#EF9F27; border-color:rgba(186,117,23,.3); }
+.rp-blue   { background:rgba(24,95,165,.1); color:#378ADD; border-color:rgba(24,95,165,.3); }
+.rp-purple { background:rgba(83,74,183,.1); color:#7F77DD; border-color:rgba(83,74,183,.3); }
+.rp-green  { background:rgba(59,109,17,.1); color:#639922; border-color:rgba(59,109,17,.3); }
+.rp-dot { width:8px; height:8px; border-radius:50%; }
+.rd-teal   { background:#5DCAA5; }
+.rd-amber  { background:#EF9F27; }
+.rd-blue   { background:#378ADD; }
+.rd-purple { background:#7F77DD; }
+.rd-green  { background:#639922; }
+
+@media (max-width:500px) {
+  .card-hd,.wf-body { padding:18px 14px; }
+  .cl { padding:0 6px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Top brand bar -->
+  <div class="top-brand">
+    <div class="logo-row">
+      <div class="logo-arrows"><div class="arr-g"></div><div class="arr-b"></div></div>
+      <div><div class="brand-name">Youngs Capital</div><div class="brand-tag">Financial Consultant</div></div>
+    </div>
+    <div class="wa-pill">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+      0302-3230007
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('checklist',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Documents Checklist
+    </button>
+    <button class="tab-btn" onclick="switchTab('workflow',this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="12" cy="19" r="3"/><circle cx="5" cy="12" r="3"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="9.5" y2="12"/></svg>
+      Work Flow
+    </button>
+  </div>
+
+  <!-- ═══════════ TAB 1: CHECKLIST ═══════════ -->
+  <div class="tab-panel active" id="tab-checklist">
+
+    <!-- Editor -->
+    <div class="editor" id="editor-cl">
+      <h3>✏️ Add Custom Item</h3>
+      <div class="add-row">
+        <input type="text" id="new-name" placeholder="Document / Detail name…" />
+        <input type="text" id="new-note" placeholder="Note (optional)" />
+        <select id="new-type"><option value="required">Required</option><option value="optional">Optional</option></select>
+        <button class="btn-add" onclick="addItem()">+ Add</button>
+      </div>
+      <button class="btn-dl" onclick="downloadCard('checklist-card','youngs-capital-checklist.png','editor-cl')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Download Checklist as Image
+      </button>
+    </div>
+
+    <!-- Checklist Card -->
+    <div class="card" id="checklist-card">
+      <div class="card-hd">
+        <div class="hd-top">
+          <div class="hd-logo">
+            <div class="hd-arrows"><div class="hd-arr-g"></div><div class="hd-arr-b"></div></div>
+            <div><div class="hd-brand">Youngs Capital</div><div class="hd-tag">Financial Consultant</div></div>
+          </div>
+          <div class="hd-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            WhatsApp
+          </div>
+        </div>
+        <div class="card-title">
+          <h1>Account Opening <span>via WhatsApp</span></h1>
+          <p>Send ALL the following documents &amp; details to proceed with your account opening.</p>
+        </div>
+      </div>
+
+      <div class="sec-lbl">📋 Section A — Personal Details</div>
+      <div class="cl" id="details-list">
+        <div class="item" data-id="d1"><div class="inum rn">1</div><div class="ibody"><div class="iname">CNIC / SNIC Number</div><div class="inote">13-digit national identity number</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d1')">✕</button></div>
+        <div class="item" data-id="d2"><div class="inum rn">2</div><div class="ibody"><div class="iname">Email Address</div><div class="inote">Active email for account notifications</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d2')">✕</button></div>
+        <div class="item" data-id="d3"><div class="inum rn">3</div><div class="ibody"><div class="iname">IBAN (Bank Account Number)</div><div class="inote">Format: PK followed by 22 digits</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d3')">✕</button></div>
+        <div class="item" data-id="d4"><div class="inum rn">4</div><div class="ibody"><div class="iname">Bank Name</div><div class="inote">Full name of your bank</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d4')">✕</button></div>
+        <div class="item" data-id="d5"><div class="inum rn">5</div><div class="ibody"><div class="iname">Local Mobile Number</div><div class="inote">Pakistani number e.g. 0312XXXXXXX</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d5')">✕</button></div>
+        <div class="item" data-id="d6"><div class="inum rn">6</div><div class="ibody"><div class="iname">Mobile Number Belongs To</div><div class="inote">Self / Spouse / Parent / Sibling</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('d6')">✕</button></div>
+      </div>
+
+      <div class="sec-lbl">📁 Section B — Required Documents</div>
+      <div class="cl" id="docs-req">
+        <div class="item" data-id="r1"><div class="inum rn">1</div><div class="ibody"><div class="iname">CNIC / SNIC — Front Side</div><div class="inote">Clear photo or scan of the front</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r1')">✕</button></div>
+        <div class="item" data-id="r2"><div class="inum rn">2</div><div class="ibody"><div class="iname">CNIC / SNIC — Back Side</div><div class="inote">Clear photo or scan of the back</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r2')">✕</button></div>
+        <div class="item" data-id="r3"><div class="inum rn">3</div><div class="ibody"><div class="iname">Specimen Signature Card</div><div class="inote">Sign on blank white paper, scan or photo &amp; upload</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r3')">✕</button></div>
+        <div class="item" data-id="r4"><div class="inum rn">4</div><div class="ibody"><div class="iname">Nominee ID Document — Front Side</div><div class="inote">Nominee's CNIC/SNIC front</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r4')">✕</button></div>
+        <div class="item" data-id="r5"><div class="inum rn">5</div><div class="ibody"><div class="iname">Nominee ID Document — Back Side</div><div class="inote">Nominee's CNIC/SNIC back</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r5')">✕</button></div>
+        <div class="item" data-id="r6"><div class="inum rn">6</div><div class="ibody"><div class="iname">Profession / Other Source of Income</div><div class="inote">Proof of occupation or income document</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r6')">✕</button></div>
+        <div class="item" data-id="r7"><div class="inum rn">7</div><div class="ibody"><div class="iname">Zakat Declaration Form (CZ-50)</div><div class="inote">PDF only · Max file size: 600 KB</div></div><span class="ibadge br">Required</span><button class="del-btn" onclick="removeItem('r7')">✕</button></div>
+      </div>
+
+      <div class="sec-div"><span>Optional Documents</span></div>
+      <div class="cl" id="docs-opt">
+        <div class="item" data-id="o1"><div class="inum on">A</div><div class="ibody"><div class="iname">Mailing Address Proof (Principal)</div><div class="inote">Utility bill or official letter with mailing address</div></div><span class="ibadge bo">Optional</span><button class="del-btn" onclick="removeItem('o1')">✕</button></div>
+        <div class="item" data-id="o2"><div class="inum on">B</div><div class="ibody"><div class="iname">Permanent Address Proof (Principal)</div><div class="inote">Utility bill or official letter with permanent address</div></div><span class="ibadge bo">Optional</span><button class="del-btn" onclick="removeItem('o2')">✕</button></div>
+      </div>
+
+      <div class="legend">
+        <span><span class="ldot r"></span>Required — must send to proceed</span>
+        <span><span class="ldot o"></span>Optional — submit if available</span>
+      </div>
+
+      <div class="card-ft">
+        <div class="ft-left">
+          <div class="wa-circle"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+          <div><div class="ft-lbl">Send documents on WhatsApp</div><div class="ft-num">0302-3230007</div></div>
+        </div>
+        <div class="ft-right"><strong>Youngs Capital</strong>Financial Consultant<br>Account Opening Service</div>
+      </div>
+      <div class="gold-bar"></div>
+    </div><!-- /checklist-card -->
+  </div><!-- /tab-checklist -->
+
+  <!-- ═══════════ TAB 2: WORKFLOW ═══════════ -->
+  <div class="tab-panel" id="tab-workflow">
+
+    <!-- Editor (download only) -->
+    <div class="editor" id="editor-wf">
+      <h3>📊 WhatsApp Account Opening — Work Flow</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">This is the internal process followed by Youngs Capital for every account opening request received via WhatsApp.</p>
+      <button class="btn-dl" onclick="downloadCard('workflow-card','youngs-capital-workflow.png','editor-wf')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+        Download Workflow as Image
+      </button>
+    </div>
+
+    <!-- Workflow Card -->
+    <div class="wf-card" id="workflow-card">
+      <div class="card-hd">
+        <div class="hd-top">
+          <div class="hd-logo">
+            <div class="hd-arrows"><div class="hd-arr-g"></div><div class="hd-arr-b"></div></div>
+            <div><div class="hd-brand">Youngs Capital</div><div class="hd-tag">Financial Consultant</div></div>
+          </div>
+          <div class="hd-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+            Work Flow
+          </div>
+        </div>
+        <div class="card-title">
+          <h1>WhatsApp Account <span>Opening Process</span></h1>
+          <p>Internal workflow from document receipt to account approval.</p>
+        </div>
+      </div>
+
+      <div class="wf-body">
+        <div class="flow">
+
+          <!-- Step 1 -->
+          <div class="flow-step step-teal">
+            <div class="step-icon ic-teal">📱</div>
+            <div class="step-body">
+              <div class="step-num sn-teal">Step 1 — Customer</div>
+              <div class="step-title">Customer sends documents via WhatsApp</div>
+              <div class="step-desc">Customer sends all required documents and personal details to the Youngs Capital WhatsApp number (0302-3230007).</div>
+            </div>
+          </div>
+          <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+          <!-- Step 2 -->
+          <div class="flow-step step-amber">
+            <div class="step-icon ic-amber">🔍</div>
+            <div class="step-body">
+              <div class="step-num sn-amber">Step 2 — WhatsApp Admin (Decision)</div>
+              <div class="step-title">Admin verifies checklist</div>
+              <div class="step-desc">Admin checks all received documents against the required checklist. Are all documents complete and valid?</div>
+            </div>
+          </div>
+
+          <!-- Rejection loop -->
+          <div class="rejection-box">
+            <div class="rej-icon">↩️</div>
+            <div>
+              <div class="rej-title">If NOT complete — Documents returned to customer</div>
+              <div class="rej-desc">Admin notifies the customer of missing or invalid documents and requests resubmission. Process returns to Step 1 until checklist is fully satisfied.</div>
+            </div>
+          </div>
+
+          <div class="connector" style="margin-top:6px"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+          <div style="font-size:11px;color:var(--wa-green);font-weight:700;letter-spacing:1px;margin-bottom:4px;">✓ ALL DOCUMENTS VERIFIED</div>
+
+          <!-- Step 3 -->
+          <div class="flow-step step-blue">
+            <div class="step-icon ic-blue">📋</div>
+            <div class="step-body">
+              <div class="step-num sn-blue">Step 3 — Admin Action</div>
+              <div class="step-title">Assign to agent &amp; forward all documents</div>
+              <div class="step-desc">Admin assigns the case to an available agent and forwards all verified documents and customer details to that agent.</div>
+            </div>
+          </div>
+          <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+          <!-- Step 4 -->
+          <div class="flow-step step-purple">
+            <div class="step-icon ic-purple">💻</div>
+            <div class="step-body">
+              <div class="step-num sn-purple">Step 4 — Agent Action</div>
+              <div class="step-title">Agent submits data to system</div>
+              <div class="step-desc">Agent enters all customer data and uploads documents into the government / regulatory system for account registration.</div>
+            </div>
+          </div>
+          <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+          <!-- Step 5 -->
+          <div class="flow-step step-green">
+            <div class="step-icon ic-green">📢</div>
+            <div class="step-body">
+              <div class="step-num sn-green">Step 5 — Management</div>
+              <div class="step-title">Inform HEAD for approval</div>
+              <div class="step-desc">Agent notifies the HEAD / management that the account has been submitted and is awaiting final review and approval.</div>
+            </div>
+          </div>
+          <div class="connector"><div class="conn-line"></div><div class="conn-arrow"></div></div>
+
+          <!-- Final -->
+          <div class="flow-step step-final">
+            <div class="step-icon ic-final">🎉</div>
+            <div class="step-body">
+              <div class="step-num sn-final">Outcome</div>
+              <div class="step-title">Account successfully opened</div>
+              <div class="step-desc">Account is approved. Customer is notified and can begin investing via Youngs Capital.</div>
+            </div>
+          </div>
+
+          <!-- Role legend -->
+          <div class="role-legend">
+            <div class="role-pill rp-teal"><div class="rp-dot rd-teal"></div>Customer</div>
+            <div class="role-pill rp-amber"><div class="rp-dot rd-amber"></div>Admin (Decision)</div>
+            <div class="role-pill rp-blue"><div class="rp-dot rd-blue"></div>Admin (Action)</div>
+            <div class="role-pill rp-purple"><div class="rp-dot rd-purple"></div>Agent</div>
+            <div class="role-pill rp-green"><div class="rp-dot rd-green"></div>Management</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card-ft">
+        <div class="ft-left">
+          <div class="wa-circle"><svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg></div>
+          <div><div class="ft-lbl">WhatsApp Account Opening</div><div class="ft-num">0302-3230007</div></div>
+        </div>
+        <div class="ft-right"><strong>Youngs Capital</strong>Financial Consultant<br>Internal Work Flow</div>
+      </div>
+      <div class="gold-bar"></div>
+    </div><!-- /workflow-card -->
+  </div><!-- /tab-workflow -->
+
+</div><!-- /wrap -->
+
+<script>
+/* ── Tab switching ── */
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ── Checklist logic ── */
+let customCount = 0;
+const OPT = 'CDEFGHIJKLMNOPQRSTUVWXYZ';
+let optIdx = 0;
+
+function addItem() {
+  const name = document.getElementById('new-name').value.trim();
+  if (!name) { alert('Please enter a name.'); return; }
+  const note = document.getElementById('new-note').value.trim();
+  const type = document.getElementById('new-type').value;
+  customCount++;
+  const id = 'c' + customCount;
+  const isReq = type === 'required';
+  const target = isReq ? document.getElementById('docs-req') : document.getElementById('docs-opt');
+  const count  = target.querySelectorAll('.item').length;
+  const lbl    = isReq ? count + 1 : (OPT[optIdx++] || count + 1);
+  const div = document.createElement('div');
+  div.className = 'item'; div.dataset.id = id;
+  div.innerHTML = `<div class="inum ${isReq?'rn':'on'}">${lbl}</div>
+    <div class="ibody"><div class="iname">${esc(name)}</div>${note?`<div class="inote">${esc(note)}</div>`:''}</div>
+    <span class="ibadge ${isReq?'br':'bo'}">${isReq?'Required':'Optional'}</span>
+    <button class="del-btn" onclick="removeItem('${id}')">✕</button>`;
+  target.appendChild(div);
+  document.getElementById('new-name').value = '';
+  document.getElementById('new-note').value = '';
+}
+
+function removeItem(id) {
+  const el = document.querySelector(`[data-id="${id}"]`);
+  if (el) { el.remove(); renum(); }
+}
+function renum() {
+  ['docs-req','details-list'].forEach(lid => {
+    document.querySelectorAll(`#${lid} .item`).forEach((el,i) => {
+      const n = el.querySelector('.inum'); if(n) n.textContent = i+1;
+    });
+  });
+  document.querySelectorAll('#docs-opt .item').forEach((el,i) => {
+    const n = el.querySelector('.inum'); if(n) n.textContent = OPT[i]||(i+1);
+  });
+}
+function esc(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ── Download ── */
+async function downloadCard(cardId, filename, editorId) {
+  const btn = document.querySelector(`#${editorId} .btn-dl`);
+  const editor = document.getElementById(editorId);
+  const dels = document.querySelectorAll(`#${cardId} .del-btn`);
+  btn.textContent = 'Generating…'; btn.disabled = true;
+  editor.style.display = 'none';
+  dels.forEach(b => b.style.display = 'none');
+  await new Promise(r => setTimeout(r, 120));
+  const card = document.getElementById(cardId);
+  const canvas = await html2canvas(card, { scale: 2.5, backgroundColor: '#0f0f0f', useCORS: true, logging: false });
+  const a = document.createElement('a');
+  a.download = filename; a.href = canvas.toDataURL('image/png'); a.click();
+  editor.style.display = ''; dels.forEach(b => b.style.display = '');
+  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="currentColor" style="width:20px;height:20px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg> Download ${cardId==='checklist-card'?'Checklist':'Workflow'} as Image`;
+  btn.disabled = false;
+}
+</script>
+</body>
+</html>
